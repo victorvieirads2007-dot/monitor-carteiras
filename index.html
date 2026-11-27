@@ -293,7 +293,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
           <tbody data-draw="metricas-body"></tbody>
         </table>
       </div>
-      <p class="mc-src">Information ratio = excesso médio mensal × 12 ÷ tracking error. Com menos de 6 meses de série em 2026, volatilidade, tracking error e information ratio aparecem como "amostra curta" em vez de calculados — a amostra é curta demais para esses indicadores serem confiáveis (ex.: Carteira Valor, com 3 meses de dados). Elaboração: Diretoria de Alocação.</p>
+      <p class="mc-src">Information ratio = excesso médio mensal × 12 ÷ tracking error. Com menos de 6 meses de série em 2026, volatilidade, tracking error e information ratio aparecem como "amostra curta" em vez de calculados — a amostra é curta demais para esses indicadores serem confiáveis (ex.: Carteira Valor, com 3 meses de dados). O "excesso acumulado" desta tabela é recomposto por nós mês a mês contra o índice da aba Índices, e pode divergir do alpha divulgado na visão geral (que usa o retorno do ano já calculado e divulgado pela casa) — ex.: XP ESG, por diferenças de arredondamento mês a mês do ISE. Elaboração: Diretoria de Alocação.</p>
     </div>
 
     <div class="mc-card" id="mensal">
@@ -327,7 +327,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
           <tbody data-draw="historico-body"></tbody>
         </table>
       </div>
-      <p class="mc-src">Fonte: Invest Smart. 2026 até a última competência disponível. *2023: retorno parcial desde o início da carteira (10/mar/2023), não o ano cheio — Ibovespa no ano cheio de 2023 fechou em +22,3%.</p>
+      <p class="mc-src">Fonte: Invest Smart. 2026 até a última competência disponível. *2023: retorno parcial desde o início da carteira (10/mar/2023), não o ano cheio — Ibovespa no ano cheio de 2023 fechou em +22,3%. Ibovespa 2024/2025 conforme relatório da Eleven usado como fonte desta tabela; relatórios da XP e do BTG trazem -10,4%/+34,0% para os mesmos anos — fontes diferentes, divergência não conciliada.</p>
     </div>
   </section>
 
@@ -550,7 +550,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
       <h3>Observações sobre os dados</h3>
       <p>XP ESG: junho/26 corrigido para +1,3%, conforme o relatório de setembro da própria XP. O ISE acumulado que a XP publica para 2026 não fecha com os meses que ela divulga; mantivemos o número publicado.</p>
       <p>Carteira Valor: carteira de peso igual com as 10 ações mais indicadas por 16 casas. Não divulga retorno desde o início, e o desempenho de agosto/26 não estava no material.</p>
-      <p>A base completa, com todas as linhas, está no arquivo Excel "Base de Dados Empresas Ago-Out 26".</p>
+      <p>A base completa, com todas as linhas, está no arquivo Excel "Base de Dados Empresas Ago-Nov 26 - Completa".</p>
     </div>
   </section>
 </div>
@@ -562,8 +562,8 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   const U = {
     pct: (v, d = 1) => (v == null || isNaN(v)) ? "" : loc.format("." + d + "%")(v),
-    spct: (v, d = 1) => (v == null || isNaN(v)) ? "" : loc.format("+." + d + "%")(v),
-    pp: (v) => (v == null || isNaN(v)) ? "" : loc.format("+.1f")(v * 100) + " p.p.",
+    spct: (v, d = 1) => (v == null || isNaN(v)) ? "" : loc.format("+." + d + "%")(Object.is(Math.round(v * Math.pow(10, d + 2)) / Math.pow(10, d + 2), -0) ? 0 : v),
+    pp: (v) => (v == null || isNaN(v)) ? "" : loc.format("+.1f")(Object.is(Math.round(v * 1000) / 10, -0) ? 0 : v * 100) + " p.p.",
     num: (v, d = 0) => (v == null || isNaN(v)) ? "" : loc.format(",." + d + "f")(v),
     dec: (v, d = 2) => (v == null || isNaN(v)) ? "" : loc.format("." + d + "f")(v),
     mesLabel: (ym) => { const [y, m] = ym.split("-"); return MESES[+m - 1] + "/" + y.slice(2); },
@@ -1280,7 +1280,7 @@ dash.calc("movs", {
   const cur = () => U.rows("ranking").find((r) => r.competencia === U.comp() && r.carteira === U.cart());
   dash.draw("carteira-select", (sel) => {
     const rows = U.rows("ranking").filter((r) => r.competencia === U.comp()).sort((a, b) => a.ordem - b.ordem);
-    sel.replaceChildren(...rows.map((r) => new Option(r.carteira, r.carteira)));
+    sel.replaceChildren(...rows.map((r) => new Option(r.nome_curto, r.carteira)));
     sel.value = U.cart();
     sel.onchange = () => dash.setParams({ carteira: sel.value });
   });
@@ -1291,7 +1291,7 @@ dash.calc("movs", {
     el.textContent = r && r[field] != null ? fmt(r[field]) : "—";
     if (color) { el.classList.toggle("mc-pos", !!r && r[field] > 0); el.classList.toggle("mc-neg", !!r && r[field] < 0); }
   });
-  f("f-nome", "carteira", String); f("f-casa", "casa", String); f("f-estrategia", "estrategia", String); f("f-bm", "benchmark", String);
+  f("f-nome", "nome_curto", String); f("f-casa", "casa", String); f("f-estrategia", "estrategia", String); f("f-bm", "benchmark", String);
   f("f-mes", "ret_mes", (v) => U.pct(v)); f("f-alpha-mes", "alpha_mes", U.pp, true);
   f("f-ano", "ret_ano", (v) => U.pct(v)); f("f-alpha-ano", "alpha_ano", U.pp, true);
   f("f-12m", "ret_12m", (v) => U.pct(v)); f("f-alpha-12m", "alpha_12m", U.pp, true);
@@ -1410,7 +1410,9 @@ dash.calc("movs", {
     if (r.ret_mes != null && r.desempenho_ate) {
       const mes = MESES[+r.desempenho_ate.split("-")[1] - 1];
       let t = "Em " + mes + ", rendeu <b>" + U.pct(r.ret_mes) + "</b>";
-      if (r.bench_mes != null) t += ", contra " + U.pct(r.bench_mes) + " do índice";
+      if (r.bench_mes != null) {
+        t += (U.pct(r.ret_mes) === U.pct(r.bench_mes)) ? ", em linha com o índice" : ", contra " + U.pct(r.bench_mes) + " do índice";
+      }
       partes.push(t + ".");
     }
     const mv = U.rows("movs").filter((m) => m.competencia === c && m.carteira === IS);
