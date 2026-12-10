@@ -175,9 +175,20 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
   .mc-macro td.l small { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: 400; white-space: normal; }
   .mc-macro td.v { font-size: 1.05rem; }
   .mc-macro td.v span { display: inline-block; min-width: 4.2em; margin-left: 4px; font-size: var(--cds-font-size-caption); text-align: left; }
+  .mc-rev { color: var(--color-fg-muted); font-weight: 400; }
   .mc-macro .mk { background: var(--color-panel); }
   .mc-macro td.mk { font-weight: 600; }
   @media (max-width: 640px) { .mc-macro th, .mc-macro td { padding: 8px 6px; } .mc-macro td.v span { display: block; min-width: 0; margin: 0; text-align: right; min-height: 1.3em; } .mc-macro th { white-space: normal; } }
+  .mc-tab.mc-consulta { font-size: var(--cds-font-size-caption); }
+  .mc-tab[data-tab="ficha"] { margin-left: 1.5rem; }
+  .mc-abre .mc-resumo { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .mc-abre .mc-resumo dt { font-size: var(--cds-font-size-caption); }
+  .mc-abre .mc-resumo dd { margin-bottom: 10px; }
+  .mc-fio tr.sec td { padding-top: 12px; color: var(--color-fg-muted); border-bottom-color: var(--color-fg-muted); }
+  .mc-fio td.atual { font-weight: 600; background: var(--color-panel); }
+  .mc-fio th.atual { background: var(--color-panel); }
+  .mc-fio td.l { white-space: normal; }
+  .mc-fio button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .mc-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--cds-gap-lg); }
   .mc-fontes summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: 6px 0; }
   .mc-fail { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: inherit; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
@@ -196,13 +207,13 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
 
   <div class="mc-bar">
     <nav class="mc-tabs" role="tablist" aria-label="Seções">
-      <button class="mc-tab" role="tab" data-tab="visao" id="tab-visao">Visão geral</button>
+      <button class="mc-tab" role="tab" data-tab="visao" id="tab-visao">Resumo</button>
+      <button class="mc-tab" role="tab" data-tab="macro" id="tab-macro">Cenário</button>
+      <button class="mc-tab" role="tab" data-tab="alocacao" id="tab-alocacao">Alocação</button>
+      <button class="mc-tab" role="tab" data-tab="posicionamento" id="tab-posicionamento">Ações</button>
       <button class="mc-tab" role="tab" data-tab="desempenho" id="tab-desempenho">Desempenho 2026</button>
-      <button class="mc-tab" role="tab" data-tab="posicionamento" id="tab-posicionamento">Posicionamento</button>
-      <button class="mc-tab" role="tab" data-tab="alocacao" id="tab-alocacao">Alocação das casas</button>
-      <button class="mc-tab" role="tab" data-tab="macro" id="tab-macro">Cenário macro</button>
-      <button class="mc-tab" role="tab" data-tab="ficha" id="tab-ficha">Ficha da carteira</button>
-      <button class="mc-tab" role="tab" data-tab="metodo" id="tab-metodo">Metodologia</button>
+      <button class="mc-tab mc-consulta" role="tab" data-tab="ficha" id="tab-ficha">Ficha da carteira</button>
+      <button class="mc-tab mc-consulta" role="tab" data-tab="metodo" id="tab-metodo">Metodologia</button>
     </nav>
     <label class="mc-field" for="sel-comp">Competência
       <select id="sel-comp" data-draw="comp-select" data-source="rentabilidade"></select>
@@ -234,6 +245,17 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
       </div>
     </div>
 
+    <div class="mc-grid2 mc-abre">
+      <div class="mc-card" id="fio">
+        <div class="mc-cardhead">
+          <p class="mc-eyebrow">Do cenário à carteira</p>
+          <h2 class="mc-cardtitle">O que se espera, o que se recomenda e onde se investe</h2>
+        </div>
+        <div class="mc-scroll"><table class="mc-table mc-fio">
+          <thead data-draw="fio-head"></thead><tbody data-draw="fio-body"></tbody>
+        </table></div>
+        <p class="mc-src">Mercado = Boletim Focus. Defensivos = utilidade pública, saneamento e saúde. O quadro mostra o que mudou junto; não prova que uma coisa causou a outra.</p>
+      </div>
     <div class="mc-card" id="resumo">
       <div class="mc-cardhead">
         <p class="mc-eyebrow">Resumo</p>
@@ -241,6 +263,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
       </div>
       <dl class="mc-resumo" data-draw="resumo" data-source="resumo"></dl>
       <p class="mc-src" data-draw="resumo-nota" data-source="resumo"></p>
+    </div>
     </div>
 
     <aside class="mc-is-note" id="nota-is" aria-label="Observação sobre a Carteira Invest Smart">
@@ -279,6 +302,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
 
   <!-- ========== DESEMPENHO 2026 ========== -->
   <section class="mc-section" id="desempenho" data-page="desempenho" hidden>
+    <h2 class="mc-h2">As escolhas deram resultado?</h2>
     <div class="mc-card" id="evolucao">
       <div class="mc-bar">
         <div class="mc-cardhead">
@@ -319,7 +343,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
           <tbody data-draw="metricas-body"></tbody>
         </table>
       </div>
-      <p class="mc-src">Information ratio = excesso médio mensal × 12 ÷ tracking error. BTG Dividendos tem campos vazios porque o IDIV só foi divulgado a partir de julho. O excesso é recomposto mês a mês e pode diferir do alpha da Visão geral, que usa o ano publicado pela casa (ver Metodologia). Elaboração: Diretoria de Alocação.</p>
+      <p class="mc-src">Information ratio = excesso médio mensal × 12 ÷ tracking error. BTG Dividendos tem campos vazios porque o IDIV só foi divulgado a partir de julho. O excesso é recomposto mês a mês e pode diferir do alpha do Resumo, que usa o ano publicado pela casa (ver Metodologia). Elaboração: Diretoria de Alocação.</p>
     </div>
 
     <div class="mc-card" id="mensal">
@@ -359,6 +383,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
 
   <!-- ========== POSICIONAMENTO ========== -->
   <section class="mc-section" id="posicionamento" data-page="posicionamento" hidden>
+    <h2 class="mc-h2">Em que setores e ações as carteiras estão?</h2>
     <div class="mc-bar" id="escopo">
       <p class="mc-cardsub" data-draw="escopo-txt" data-source="rentabilidade">—</p>
       <div class="mc-seg" role="group" aria-label="Carteiras que entram na média">
@@ -479,6 +504,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
 
   <!-- ========== ALOCAÇÃO DAS CASAS ========== -->
   <section class="mc-section" id="alocacao" data-page="alocacao" hidden>
+    <h2 class="mc-h2">Quanto risco as casas recomendam?</h2>
     <p class="mc-note">Peso que a XP (Relatório Mensal de Alocação) e o BTG (Asset Strategy) recomendam por classe e perfil de risco, e a mudança em relação à competência anterior.</p>
     <p class="mc-note mc-aloc-mes" data-draw="aloc-mes" data-source="resumo">—</p>
     <div class="mc-grid2">
@@ -513,6 +539,7 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
 
   <!-- ========== CENÁRIO MACRO ========== -->
   <section class="mc-section" id="macro" data-page="macro" hidden>
+    <h2 class="mc-h2">O que o mercado e as casas esperam, e onde discordam?</h2>
     <div class="mc-card" id="macro-2027">
       <div class="mc-bar">
         <div class="mc-cardhead">
@@ -620,8 +647,9 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
       <h3>Métricas calculadas</h3>
       <p>Retorno acumulado, volatilidade, drawdown, tracking error e information ratio são calculados por nós a partir da série mensal, com a mesma régua para todas as carteiras. O acumulado calculado pode diferir em décimos do publicado, por arredondamento dos meses.</p>
       <h3>Carteira consenso, concentração e rotação</h3>
-      <p>A carteira consenso é uma média simples, calculada por nós, em que cada carteira tem o mesmo peso. Não é uma carteira recomendada por nenhuma casa. O resumo do mês usa só as carteiras amplas (Invest Smart, XP Top Ações, BTG 10SIM e Carteira Valor), porque as de dividendos, small caps e ESG escolhem dentro de um universo próprio e distorcem a média. Na aba Posicionamento, o botão Todas mostra a média das 9. O HHI mede concentração (soma dos pesos ao quadrado × 10.000). A rotação compara a carteira consenso entre competências consecutivas. Setores e perfis seguem a classificação da Carteira Invest Smart.</p>
-      <h3>Cenário macro</h3>
+      <p>A carteira consenso é uma média simples, calculada por nós, em que cada carteira tem o mesmo peso. Não é uma carteira recomendada por nenhuma casa. O resumo do mês usa só as carteiras amplas (Invest Smart, XP Top Ações, BTG 10SIM e Carteira Valor), porque as de dividendos, small caps e ESG escolhem dentro de um universo próprio e distorcem a média. Na aba Ações, o botão Todas mostra a média das 9. O HHI mede concentração (soma dos pesos ao quadrado × 10.000). A rotação compara a carteira consenso entre competências consecutivas. Setores e perfis seguem a classificação da Carteira Invest Smart.</p>
+      <h3>Cenário</h3>
+      <p>O juro real é calculado por nós: (1 + Selic no fim do ano) ÷ (1 + IPCA do ano) − 1, com as projeções de cada casa. É uma aproximação, porque usa a Selic do fim do ano, e não a média. "Maior menos menor" é a distância entre a projeção mais alta e a mais baixa da linha.</p>
       <p>As projeções das casas saem dos relatórios mensais de cada uma. A do mercado é a mediana do Boletim Focus (Sistema de Expectativas do Banco Central), no último dia do mês anterior à competência, e é o único dado do site que não vem dos relatórios das casas. No Focus, o câmbio do ano é a média de dezembro, e não o último dia. A tabela arredonda os números para facilitar a leitura; os exatos, com documento e página, estão no fim da aba.</p>
       <h3>Observações sobre os dados</h3>
       <p>Quando uma casa revisa um mês passado, a série mensal usa a versão mais recente e as competências antigas mantêm o número publicado na época. Por isso, o acumulado recomposto pode não fechar com o ano publicado nessas competências.</p>
@@ -1141,6 +1169,46 @@ dash.calc("movs", {
     el.hidden = !U.rows("resumo").some((r) => r.competencia === U.comp() && r.rotulo.endsWith("*"));
     el.textContent = "* Mudança no peso médio das 4 carteiras amplas: Invest Smart, XP Top Ações, BTG 10SIM e Carteira Valor.";
   });
+  // do cenário à carteira: primeira competência, anterior e escolhida
+  const fioCols = () => { const l = U.comps(), i = l.indexOf(U.comp()); return [...new Set([l[0], l[Math.max(0, i - 1)], l[i]])]; };
+  const virg = (v, d) => v.toFixed(d).replace(".", ",").replace("-", "−");
+  const FIO = () => {
+    const proj = (v) => (c) => { const p = U.rows("projecoes").find((x) => x.competencia === c && x.casa === "Focus" && x.variavel === v && x.ano === 2027); return p ? p.valor : null; };
+    const classe = (casa, cl, perfil) => (c) => { const r = U.rows("alocacao_classes").find((x) => x.competencia === c && x.casa === casa && x.classe === cl); return r && r[perfil] != null ? r[perfil] * 100 : null; };
+    const def = (c) => { const r = U.rows("rotacao").find((x) => x.escopo === "amplas" && x.dimensao === "perfil" && x.competencia === c && x.nome === "Defensivo"); return r ? r.peso * 100 : null; };
+    const defIS = (c) => { const r = U.rows("concentracao").find((x) => x.competencia === c && x.nome_curto === "Invest Smart"); return r ? r.defensivo * 100 : null; };
+    const visao = (c) => { const r = U.rows("visao_bolsa").find((x) => x.competencia === c); return r ? r.visao : null; };
+    return [
+      ["Cenário do mercado para 2027", "macro", [["Crescimento do PIB", proj("PIB"), 2], ["IPCA", proj("IPCA"), 2], ["Selic no fim do ano", proj("Selic"), 2]]],
+      ["Recomendação das casas", "alocacao", [["Visão da XP para a Bolsa", visao], ["XP: ações Brasil, perfil sofisticado", classe("XP", "Renda Variável", "Sofisticada"), 1], ["BTG: ações, perfil sofisticado", classe("BTG Pactual", "Ações", "Sofisticado"), 1]]],
+      ["Carteiras de ações", "posicionamento", [["Peso em defensivos, média das 4 amplas", def, 1], ["Peso em defensivos, Invest Smart", defIS, 1]]],
+    ];
+  };
+  dash.draw("fio-head", (th) => {
+    const cs = fioCols(), tr = document.createElement("tr"), add = (t, c) => { const x = document.createElement("th"); x.textContent = t; if (c) x.className = c; tr.append(x); };
+    add("", "l"); cs.forEach((c) => add(c, c === U.comp() ? "atual" : "")); if (cs.length > 1) add("Desde " + cs[0].slice(0, 3));
+    th.replaceChildren(tr);
+  });
+  dash.draw("fio-body", (tb) => {
+    const cs = fioCols(); tb.replaceChildren();
+    FIO().forEach(([nome, aba, linhas]) => {
+      const s = document.createElement("tr"); s.className = "sec";
+      const cel = U.td(s, "", "l"); cel.colSpan = cs.length + (cs.length > 1 ? 2 : 1);
+      const bt = document.createElement("button"); bt.type = "button"; bt.textContent = nome; bt.onclick = () => dash.setParams({ tab: aba }); cel.append(bt); tb.append(s);
+      linhas.forEach(([rot, f, d]) => {
+        const tr = document.createElement("tr"); U.td(tr, rot, "l");
+        const vs = cs.map(f);
+        vs.forEach((v, j) => U.td(tr, v == null ? "N/D" : d == null ? v : virg(v, d) + "%", cs[j] === U.comp() ? "atual" : v == null ? "muted" : ""));
+        if (cs.length > 1) {
+          const a = vs[0], b = vs[vs.length - 1];
+          if (a == null || b == null) U.td(tr, "", "muted");
+          else if (d == null) U.td(tr, a === b ? "igual" : "mudou", a === b ? "muted" : "");
+          else { const r = +(b.toFixed(d) - a.toFixed(d)).toFixed(d); U.td(tr, r ? (r > 0 ? "▲ " : "▼ ") + virg(Math.abs(r), d) + " p.p." : "igual", r && aba !== "macro" ? U.cls(r) : "muted"); }
+        }
+        tb.append(tr);
+      });
+    });
+  });
   // contexto que não sai dos números, só para a competência em que vale
   const CONTEXTO_ALOC = { "nov/2026": "Em meados de outubro, entre os dois relatórios, o BTG tinha aumentado ações; em novembro voltou ao neutro, e por isso os totais não mudam." };
   dash.draw("aloc-mes", (el) => {
@@ -1435,11 +1503,14 @@ dash.calc("movs", {
   const U = window.MC;
   const CASAS = [["Invest Smart", "Invest Smart (Eleven)"], ["XP", "XP"], ["BTG Pactual", "BTG"]];
   const FOCUS = ["Focus", "Mercado (Focus)"], TODOS = [...CASAS, FOCUS];
-  const VARS = [["Selic", "no fim do ano", "%", 2], ["IPCA", "inflação do ano", "%", 1], ["PIB", "crescimento do ano", "%", 1], ["Câmbio", "R$ por dólar", "", 2], ["Dívida bruta", "% do PIB", "%", 1]];
+  const VARS = [["Selic", "no fim do ano", "%", 2], ["IPCA", "inflação do ano", "%", 1], ["Juro real", "Selic descontado o IPCA, cálculo nosso", "%", 1], ["PIB", "crescimento do ano", "%", 1], ["Câmbio", "R$ por dólar", "", 2], ["Dívida bruta", "% do PIB", "%", 1]];
   const br = (v, d) => v.toFixed(d).replace(".", ",").replace("-", "−");
   const txt = (p, un) => p ? br(p.valor, p.decimais) + un : "N/D";
-  const pega = (c, casa, v, ano) => U.rows("projecoes").find((p) => p.competencia === c && p.casa === casa && p.variavel === v && p.ano === ano);
-  const antes = (c, casa, v, ano) => { const k = U.compKey(c); return U.rows("projecoes").filter((p) => p.casa === casa && p.variavel === v && p.ano === ano && U.compKey(p.competencia) < k).sort((a, b) => U.compKey(b.competencia) - U.compKey(a.competencia))[0]; };
+  // juro real = (1 + Selic) / (1 + IPCA) − 1, só quando a casa publicou os dois no mesmo mês
+  const real = (s, i) => s && i ? { competencia: s.competencia, valor: ((1 + s.valor / 100) / (1 + i.valor / 100) - 1) * 100, decimais: 1, fonte: "cálculo nosso: Selic " + txt(s, "%") + " e IPCA " + txt(i, "%") } : undefined;
+  const pega = (c, casa, v, ano) => v === "Juro real" ? real(pega(c, casa, "Selic", ano), pega(c, casa, "IPCA", ano)) : U.rows("projecoes").find((p) => p.competencia === c && p.casa === casa && p.variavel === v && p.ano === ano);
+  const antes = (c, casa, v, ano) => { const k = U.compKey(c);
+    if (v === "Juro real") return U.comps().filter((x) => U.compKey(x) < k).reverse().map((x) => pega(x, casa, v, ano)).find(Boolean); return U.rows("projecoes").filter((p) => p.casa === casa && p.variavel === v && p.ano === ano && U.compKey(p.competencia) < k).sort((a, b) => U.compKey(b.competencia) - U.compKey(a.competencia))[0]; };
   const ult = (c) => { const l = U.comps(); return l[l.indexOf(c) - 1]; };
   const el = (t, s, c) => { const x = document.createElement(t); x.textContent = s; if (c) x.className = c; return x; };
 
@@ -1452,6 +1523,7 @@ dash.calc("movs", {
   dash.draw("macro-head", (th) => {
     const tr = document.createElement("tr"); tr.append(el("th", "", "l"));
     ORDEM.forEach(([k, nome]) => tr.append(el("th", nome, k === "Focus" ? "mk" : "")));
+    tr.append(el("th", "Maior menos menor"));
     th.replaceChildren(tr);
   });
   dash.draw("macro-body", (tb) => {
@@ -1464,9 +1536,11 @@ dash.calc("movs", {
         const td = U.td(tr, p ? br(arred(p.valor, d), d) + un : "N/D", (p ? "v" : "v muted") + mk);
         // a revisão é a diferença entre os números como aparecem na tela
         const r = p && a ? arred(Math.abs(arred(p.valor, d) - arred(a.valor, d)), d) : 0, sobe = r && p.valor > a.valor;
-        td.append(el("span", r ? (sobe ? "▲ " : "▼ ") + br(r, d) : "", r ? (sobe ? "mc-pos" : "mc-neg") : ""));
+        td.append(el("span", r ? (sobe ? "▲ " : "▼ ") + br(r, d) : "", "mc-rev"));
         if (p) td.title = txt(p, un) + " · " + p.fonte + (a ? " · antes: " + txt(a, un) + " em " + a.competencia : "");
       });
+      const vs = ORDEM.map(([k]) => pega(c, k, v, ano)).filter(Boolean).map((p) => arred(p.valor, d));
+      U.td(tr, vs.length > 1 ? br(arred(Math.max(...vs) - Math.min(...vs), d), d) + (un ? " p.p." : "") : "", "muted");
       tb.append(tr);
     });
   });
@@ -1508,7 +1582,7 @@ dash.calc("movs", {
   dash.draw("macro-fontes", (tb) => {
     const c = U.comp(); tb.replaceChildren();
     const fim = () => { const r = U.rows("visao_bolsa").find((x) => x.competencia === c); if (!r) return; const tr = document.createElement("tr"), v = r.base + " mil"; U.td(tr, "XP", "l name"); U.td(tr, "Ibovespa, valor justo", "l"); U.td(tr, r.ano_alvo === 2026 ? v : ""); U.td(tr, r.ano_alvo === 2027 ? v : ""); U.td(tr, r.fonte, "l muted"); tb.append(tr); };
-    TODOS.forEach(([k, nome]) => VARS.forEach(([v, , un]) => {
+    TODOS.forEach(([k, nome]) => VARS.filter(([v]) => v !== "Juro real").forEach(([v, , un]) => {
       const a = pega(c, k, v, 2026), b = pega(c, k, v, 2027); if (!a && !b) return;
       const tr = document.createElement("tr"); U.td(tr, nome, "l name"); U.td(tr, v, "l"); U.td(tr, txt(a, un)); U.td(tr, txt(b, un));
       U.td(tr, [...new Set([a, b].filter(Boolean).map((p) => p.fonte))].join("; "), "l muted"); tb.append(tr);
