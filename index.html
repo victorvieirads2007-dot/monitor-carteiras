@@ -167,7 +167,12 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
   .mc-faixa { display: grid; gap: 8px; margin-top: 10px; }
   .mc-faixa-txt { margin: 0; font-size: 1rem; line-height: 1.4; color: var(--color-fg); }
   .mc-faixa-txt b { font-weight: 600; }
-  .mc-quem { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1px; background: var(--color-border-line); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+  .mc-quem { display: grid; grid-template-columns: 4fr 2fr 2fr 1fr; gap: 12px 16px; }
+  .mc-quem > div { display: grid; gap: 4px; min-width: 0; align-content: start; }
+  .mc-quem p { margin: 0; font-size: var(--cds-font-size-caption); font-weight: 600; color: var(--color-fg-muted); }
+  .mc-quem .cx { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; background: var(--color-border-line); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+  .mc-table tr.mc-tipo td { padding-top: 12px; color: var(--color-fg-muted); font-weight: 600; }
+  .mc-table tr.mc-tipo:hover td { background: none; }
   .mc-quem button { font: inherit; text-align: left; background: var(--color-bg); border: 0; padding: 8px 12px; display: grid; gap: 1px; cursor: pointer; color: var(--color-fg-muted); min-width: 0; }
   .mc-quem button:hover { background: var(--color-panel); }
   .mc-quem button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
@@ -175,7 +180,8 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
   .mc-quem b { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
   .mc-quem .acima span { color: var(--color-fg); }
   .mc-quem .acima b { color: var(--color-ok); }
-  @media (max-width: 1100px) { .mc-quem { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .mc-quem { grid-template-columns: 2fr 2fr 1fr; } .mc-quem > div:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .mc-quem { grid-template-columns: minmax(0, 1fr); } .mc-quem .mc-tipo-4 .cx { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .mc-aloc-mes b { font-weight: 600; }
   .mc-macro { max-width: 1000px; }
   .mc-macro th, .mc-macro td { padding: 10px 12px; }
@@ -347,12 +353,14 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
           <p class="mc-cardsub">Composição dos retornos mensais divulgados. Linhas tracejadas são os índices.</p>
         </div>
         <div class="mc-seg" role="group" aria-label="Grupo de carteiras">
-          <button type="button" data-grupo="amplas" id="g-amplas">Amplas e dividendos</button>
-          <button type="button" data-grupo="small" id="g-small">Small caps e ESG</button>
+          <button type="button" data-grupo="amplas" id="g-amplas">Amplas</button>
+          <button type="button" data-grupo="dividendos" id="g-dividendos">Dividendos</button>
+          <button type="button" data-grupo="small" id="g-small">Small caps</button>
+          <button type="button" data-grupo="esg" id="g-esg">ESG</button>
         </div>
       </div>
       <div class="mc-chart" id="chart-evolucao" data-draw="evolucao" data-source="evolucao"></div>
-      <p class="mc-src">Fonte: relatórios das casas; Ibovespa (Invest Smart), SMLL (XP), ISE (XP). O IDIV fica de fora por ter meses sem divulgação. Elaboração: Diretoria de Alocação.</p>
+      <p class="mc-src">Fonte: relatórios das casas; Ibovespa (Invest Smart), SMLL (XP), ISE (XP). Em Dividendos, o índice do gráfico é o Ibovespa; o IDIV, referência da BTG Dividendos, fica de fora por ter meses sem divulgação. Elaboração: Diretoria de Alocação.</p>
     </div>
 
     <div class="mc-card" id="metricas">
@@ -689,6 +697,8 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
       <p>Competência é o mês da carteira recomendada. Os retornos de cada competência vão até o fim do mês anterior: a carteira de outubro/2026 traz o desempenho de setembro.</p>
       <h3>Retornos</h3>
       <p>Todos os retornos são reproduzidos como as casas divulgam, sem ajuste de custos, taxas ou impostos. Um campo vazio significa que o dado não foi divulgado no material; nada foi estimado ou interpolado. A Invest Smart e a Carteira Valor publicam duas casas decimais; as demais, uma. Cada retorno aparece com a precisão da fonte.</p>
+      <h3>Grupos de comparação</h3>
+      <p>As carteiras só são comparadas com outras do mesmo tipo. A Carteira Invest Smart é comparada com a BTG 10SIM, a XP Top Ações e a Carteira Valor. As de dividendos (XP e BTG), as de small caps (XP e BTG) e a ESG (XP) formam grupos separados.</p>
       <h3>Benchmarks</h3>
       <p>Cada carteira é comparada ao benchmark que a própria casa usa: Ibovespa para as carteiras amplas e para a XP Top Dividendos, IDIV para a BTG Dividendos, SMLL para as small caps e ISE para a XP ESG. Nas métricas de risco usamos uma única fonte por índice: Ibovespa do relatório Invest Smart, SMLL da XP Top Small Caps, ISE da Carteira ESG XP e IDIV do BTG Dividendos (só a partir de julho).</p>
       <h3>Métricas calculadas</h3>
@@ -747,6 +757,16 @@ b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try
   U.comp = () => { const c = U.comps(); const p = dash.params().competencia; return c.includes(p) ? p : c[c.length - 1]; };
   U.cart = () => dash.params().carteira || "Carteira Invest Smart";
   U.td = (tr, text, cls) => { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; tr.append(td); return td; };
+  // grupos comparáveis entre si: nunca comparar carteiras de grupos diferentes
+  U.TIPOS = [["Carteira ampla", "Amplas"], ["Dividendos", "Dividendos"], ["Small Caps", "Small caps"], ["ESG", "ESG"]];
+  // linha de título de grupo numa tabela, quando o tipo de carteira muda
+  U.tituloGrupo = (tb, nome, atual) => {
+    const r = U.rows("rentabilidade").find((x) => x.nome_curto === nome), est = r ? r.estrategia : null;
+    if (!est || est === atual) return est || atual;
+    const tr = document.createElement("tr"), td = document.createElement("td");
+    tr.className = "mc-tipo"; td.className = "l"; td.colSpan = 30; td.textContent = U.TIPOS.find((t) => t[0] === est)[1]; tr.append(td); tb.append(tr);
+    return est;
+  };
   // grupos usados na média: só as carteiras amplas, ou todas
   U.escopo = () => dash.params().escopo === "todas" ? "todas" : "amplas";
   U.grupos = (rentabilidade) => {
@@ -941,11 +961,11 @@ dash.calc("evolucao", {
   description: "Retornos mensais compostos desde 31/12/2025; a série para no primeiro mês sem divulgação.",
   inputs: ["serie_mensal", "indices"],
   fn: (serie_mensal, indices) => {
-    const GRUPO = { "Carteira ampla": "amplas", "Dividendos": "amplas", "Small Caps": "small", "ESG": "small" };
-    const IDX = { Ibovespa: "amplas", SMLL: "small", ISE: "small", IDIV: "amplas" };
+    const GRUPO = { "Carteira ampla": "amplas", "Dividendos": "dividendos", "Small Caps": "small", "ESG": "esg" };
+    const IDX = { Ibovespa: ["amplas", "dividendos"], SMLL: ["small"], ISE: ["esg"], IDIV: ["dividendos"] };
     const series = [];
     d3.group(serie_mensal, (r) => r.carteira).forEach((list, cart) => series.push({ serie: list[0].nome_curto, tipo: "carteira", grupo: GRUPO[list[0].estrategia], pts: list.map((r) => [r.mes, r.retorno]) }));
-    d3.group(indices, (r) => r.indice).forEach((list, nome) => series.push({ serie: nome, tipo: "índice", grupo: IDX[nome], pts: list.map((r) => [r.mes, r.retorno]) }));
+    d3.group(indices, (r) => r.indice).forEach((list, nome) => IDX[nome].forEach((grupo) => series.push({ serie: nome, tipo: "índice", grupo, pts: list.map((r) => [r.mes, r.retorno]) })));
     const out = [];
     series.forEach((s) => {
       const m = new Map(s.pts.filter((p) => p[0].startsWith("2026")));
@@ -1200,16 +1220,22 @@ dash.calc("movs", {
     el.classList.toggle("mc-neg", field === "valor" && fmt === U.pp && r && r.valor < 0);
   });
   const id = (v) => String(v);
-  // faixa do topo: diferença para o benchmark no ano, da maior para a menor; clicar abre a ficha
+  // faixa do topo: diferença para o benchmark no ano, separada por tipo de carteira; clicar abre a ficha
   dash.draw("quem-supera", (el) => {
     el.replaceChildren();
     if (!U.ok("ranking")) return;
-    U.rows("ranking").filter((r) => r.competencia === U.comp() && r.alpha_ano != null).sort((a, b) => b.alpha_ano - a.alpha_ano).forEach((r) => {
-      const bt = document.createElement("button"), n = document.createElement("span"), v = document.createElement("b");
-      bt.type = "button"; bt.className = r.alpha_ano > 0 ? "acima" : ""; bt.title = r.nome_curto + ": " + U.pp(r.alpha_ano) + " em relação ao " + r.benchmark + " no ano. Clique para abrir a ficha.";
-      n.textContent = r.nome_curto; v.textContent = U.pp(r.alpha_ano).replace(" p.p.", "");
-      bt.onclick = () => dash.setParams({ tab: "ficha", carteira: r.carteira });
-      bt.append(n, v); el.append(bt);
+    U.TIPOS.forEach(([est, nome]) => {
+      const l = U.rows("ranking").filter((r) => r.competencia === U.comp() && r.estrategia === est && r.alpha_ano != null).sort((a, b) => b.alpha_ano - a.alpha_ano);
+      if (!l.length) return;
+      const g = document.createElement("div"), t = document.createElement("p"), cx = document.createElement("div");
+      g.className = "mc-tipo-" + l.length; t.textContent = nome; cx.className = "cx"; g.append(t, cx); el.append(g);
+      l.forEach((r) => {
+        const bt = document.createElement("button"), n = document.createElement("span"), v = document.createElement("b");
+        bt.type = "button"; bt.className = r.alpha_ano > 0 ? "acima" : ""; bt.title = r.nome_curto + ": " + U.pp(r.alpha_ano) + " em relação ao " + r.benchmark + " no ano. Clique para abrir a ficha.";
+        n.textContent = r.nome_curto; v.textContent = U.pp(r.alpha_ano).replace(" p.p.", "");
+        bt.onclick = () => dash.setParams({ tab: "ficha", carteira: r.carteira });
+        bt.append(n, v); cx.append(bt);
+      });
     });
   });
   const rico = (el, t) => { el.replaceChildren(...t.split("**").map((p, i) => { if (i % 2 === 0) return document.createTextNode(p); const b = document.createElement("b"); b.textContent = p; return b; })); };
@@ -1222,7 +1248,7 @@ dash.calc("movs", {
   // comparação entre casas: mesma estratégia lado a lado
   const PERIODO = () => dash.params().periodo === "mes" ? "mes" : "ano";
   const CASAS = ["Invest Smart", "XP Research", "BTG Pactual", "Valor Investe"], NOME_CASA = { "Invest Smart": "Invest Smart", "XP Research": "XP", "BTG Pactual": "BTG", "Valor Investe": "Valor" };
-  const GRUPOS = [["Carteira ampla", "Amplas"], ["Dividendos", "Dividendos"], ["Small Caps", "Small caps"], ["ESG", "ESG"]];
+  const GRUPOS = U.TIPOS;
   const doGrupo = (c, est) => U.rows("ranking").filter((r) => r.competencia === c && r.estrategia === est && r["ret_" + PERIODO()] != null).sort((a, b) => b["ret_" + PERIODO()] - a["ret_" + PERIODO()]);
   document.querySelectorAll("[data-periodo]").forEach((b) => b.addEventListener("click", () => dash.setParams({ periodo: b.dataset.periodo })));
   dash.onData(() => document.querySelectorAll("[data-periodo]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.periodo === PERIODO()))));
@@ -1379,8 +1405,9 @@ dash.calc("movs", {
     const W = el.clientWidth || 600, H = 320;
     const fg = U.col(el, "var(--color-fg-muted)"), grid = U.col(el, "var(--cds-chart-grid)"), axis = U.col(el, "var(--cds-chart-axis)");
     const cols = dash.colors.map((c) => U.col(el, c));
-    let ci = 0;
-    series.forEach((s) => { s.cor = s.tipo === "índice" ? U.col(el, "var(--color-fg)") : cols[ci++ % cols.length]; s.last = s.pts[s.pts.length - 1]; });
+    // cor por casa, igual em todos os grupos: Invest Smart azul, XP laranja, BTG verde, Valor ciano
+    const casa = (n) => cols[n.startsWith("XP") ? 1 : n.startsWith("BTG") ? 2 : n === "Carteira Valor" ? 5 : 0];
+    series.forEach((s) => { s.cor = s.tipo === "índice" ? U.col(el, "var(--color-fg)") : casa(s.nome); s.last = s.pts[s.pts.length - 1]; });
     const svg = d3.select(el).append("svg").attr("width", "100%").attr("viewBox", `0 0 ${W} ${H}`);
     // medir rótulos finais
     const probe = svg.append("text").attr("font-size", 12);
@@ -1431,7 +1458,9 @@ dash.calc("movs", {
   dash.draw("metricas-body", (tb) => {
     tb.replaceChildren();
     if (!U.ok("metricas")) return;
+    let tipo = null;
     U.rows("metricas").forEach((r) => {
+      tipo = U.tituloGrupo(tb, r.nome_curto, tipo);
       const tr = document.createElement("tr"); tr.dataset.key = U.enc(r.carteira);
       U.td(tr, r.nome_curto, "l name"); U.td(tr, r.indice, "l muted");
       U.td(tr, U.pct(r.ret_acum), U.cls(r.ret_acum)); U.td(tr, U.pct(r.indice_acum), "muted"); U.td(tr, U.pp(r.excesso), U.cls(r.excesso));
@@ -1459,7 +1488,9 @@ dash.calc("movs", {
     const meses = [...new Set(rows.flatMap((r) => Object.keys(r).filter((k) => /^\d{4}-\d{2}$/.test(k))))].sort();
     const ok = U.col(tb, "var(--color-ok)"), bad = U.col(tb, "var(--color-bad)");
     const lim = 0.08;
+    let tipo = null;
     rows.forEach((r, i) => {
+      if (r.tipo !== "índice") tipo = U.tituloGrupo(tb, r.serie, tipo);
       const tr = document.createElement("tr"); tr.dataset.key = U.enc(r.serie);
       if (r.tipo === "índice" && (i === 0 || rows[i - 1].tipo !== "índice")) tr.className = "grp";
       U.td(tr, r.serie, r.tipo === "índice" ? "l muted" : "l name");
@@ -1497,7 +1528,7 @@ dash.calc("movs", {
   const nomes = () => U.escopo() === "amplas" ? AMPLAS : NOMES;
   dash.draw("escopo-txt", (el) => {
     el.textContent = (U.escopo() === "amplas" ? "Média das 4 carteiras amplas: Invest Smart, XP Top Ações, BTG 10SIM e Carteira Valor." : "Média das 9 carteiras, incluindo dividendos, small caps e ESG.")
-      + " A escolha vale para consenso, rotação e perfil; concentração, semelhança e movimentações mostram sempre as 9.";
+      + " A escolha vale para consenso, rotação, perfil e semelhança; concentração e movimentações mostram sempre as 9.";
   });
 
   dash.draw("consenso-body", (tb) => {
@@ -1531,15 +1562,15 @@ dash.calc("movs", {
   const comum = (a, b) => { const r = U.rows("semelhanca").find((x) => x.competencia === U.comp() && x.a === a && x.b === b); return r ? r.comum : null; };
   dash.draw("semelhanca-head", (th) => {
     const tr = document.createElement("tr");
-    ["", ...NOMES].forEach((n, i) => { const x = document.createElement("th"); x.textContent = CURTO[n] || n; if (!i) x.className = "l"; tr.append(x); });
+    ["", ...nomes()].forEach((n, i) => { const x = document.createElement("th"); x.textContent = CURTO[n] || n; if (!i) x.className = "l"; tr.append(x); });
     th.replaceChildren(tr);
   });
   dash.draw("semelhanca-body", (tb) => {
     tb.replaceChildren();
     const base = d3.color(U.col(tb, dash.colors[0]));
-    NOMES.forEach((a) => {
+    nomes().forEach((a) => {
       const tr = document.createElement("tr"); U.td(tr, a, "l name");
-      NOMES.forEach((b) => {
+      nomes().forEach((b) => {
         const v = a === b ? null : comum(a, b), td = U.td(tr, v == null ? "–" : Math.round(v * 100) + "%", v ? "" : "muted");
         if (v && base) { const c = d3.color(base); c.opacity = v * 0.75; td.style.background = c.formatRgb(); }
         if (v != null) td.title = a + " e " + b + ": " + U.pct(v) + " em comum";
@@ -1548,9 +1579,9 @@ dash.calc("movs", {
     });
   });
   dash.draw("semelhanca-txt", (el) => {
-    const l = NOMES.filter((n) => n !== "Invest Smart").map((n) => ({ n, v: comum("Invest Smart", n) })).filter((x) => x.v != null).sort((a, b) => b.v - a.v);
-    const am = l.filter((x) => AMPLAS.includes(x.n)), p = (x) => x.n + " (" + Math.round(x.v * 100) + "%)";
-    el.textContent = l.length ? "A Invest Smart se parece mais com a " + p(l[0]) + ". Entre as amplas, a mais próxima é a " + p(am[0]) + " e a mais distante, a " + p(am[am.length - 1]) + "." : "";
+    const l = AMPLAS.filter((n) => n !== "Invest Smart").map((n) => ({ n, v: comum("Invest Smart", n) })).filter((x) => x.v != null).sort((a, b) => b.v - a.v);
+    const p = (x) => x.n + " (" + Math.round(x.v * 100) + "%)";
+    el.textContent = l.length ? "Entre as amplas, a mais parecida com a Invest Smart é a " + p(l[0]) + " e a mais distante, a " + p(l[l.length - 1]) + "." : "";
   });
 
   dash.draw("rotacao", (el) => {
@@ -1604,8 +1635,10 @@ dash.calc("movs", {
   dash.draw("concentracao-body", (tb) => {
     tb.replaceChildren();
     if (!U.ok("concentracao", "ranking")) return;
+    let tipo = null;
     const ordem = new Map(U.rows("ranking").map((r) => [r.carteira, r.ordem]));
     U.rows("concentracao").filter((r) => r.competencia === U.comp()).sort((a, b) => ordem.get(a.carteira) - ordem.get(b.carteira)).forEach((r) => {
+      tipo = U.tituloGrupo(tb, r.nome_curto, tipo);
       const tr = document.createElement("tr"); tr.dataset.key = U.enc(r.competencia, r.carteira);
       U.td(tr, r.nome_curto, "l name"); U.td(tr, U.num(r.n_acoes)); U.td(tr, r.maior_posicao, "l"); U.td(tr, U.pct(r.maior_peso));
       U.td(tr, U.pct(r.top5)); U.td(tr, U.num(r.hhi), r.hhi >= 1500 ? "mc-neg" : ""); U.td(tr, U.num(r.n_efetivo, 1));
